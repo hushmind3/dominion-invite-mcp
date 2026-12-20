@@ -1,0 +1,46 @@
+{
+  "name": "dominion-invite-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the DOMINION invite code board (dominionai.kr): pick, list and check invite codes for invite-only AI agents, plus live board stats.",
+  "type": "module",
+  "license": "MIT",
+  "author": "DOMINION <support@dominionai.kr>",
+  "homepage": "https://dominionai.kr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hushmind3/dominion-invite-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hushmind3/dominion-invite-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "invite-codes",
+    "invite-code-board",
+    "ai-agents",
+    "dominion"
+  ],
+  "mcpName": "io.github.hushmind3/dominion-invite-mcp",
+  "bin": {
+    "dominion-invite-mcp": "bin/dominion-invite-mcp.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "smithery.yaml",
+    "Dockerfile",
+    "glama.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node bin/dominion-invite-mcp.js",
+    "test": "node test/smoke.mjs"
+  }
+}

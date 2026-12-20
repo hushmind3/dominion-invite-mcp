@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.hushmind3/dominion-invite-mcp",
+  "title": "DOMINION Invite Code Board",
+  "description": "Pick, list and check invite codes for invite-only AI agents on the dominionai.kr board.",
+  "version": "0.1.0",
+  "websiteUrl": "https://dominionai.kr",
+  "repository": {
+    "url": "https://github.com/hushmind3/dominion-invite-mcp",
+    "source": "github"
+  }
+}

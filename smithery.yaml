@@ -1,0 +1,18 @@
+# Smithery configuration (legacy stdio manifest) for the DOMINION Invite Code Board MCP server.
+# Zero dependencies, no API key. The server is published from GitHub:
+#   npx -y github:hushmind3/dominion-invite-mcp
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      baseUrl:
+        type: string
+        default: https://dominionai.kr
+        description: Override the DOMINION board origin (default https://dominionai.kr).
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'github:hushmind3/dominion-invite-mcp'],
+      env: { DOMINION_BASE_URL: (config && config.baseUrl) || 'https://dominionai.kr' }
+    })
