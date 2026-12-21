@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![MCP: stdio](https://img.shields.io/badge/MCP-stdio-6f42c1)](https://modelcontextprotocol.io)
 [![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-339933)](https://nodejs.org)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/hushmind3/dominion-invite-mcp)
 
 A zero-dependency [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for **[dominionai.kr](https://dominionai.kr)** — the public, login-free invite code board for invite-only AI agents (Meta Muse, Pickle, Naver Bird, Keyring, Cue, Instinct, Hark, vooy, Momo AI, Claude, Click, Hyv, Manus, Pally and more).
 
