@@ -13,7 +13,7 @@ It wraps the board's public JSON API in four tools so any MCP-capable AI assista
 
 | Tool | What it does | Board endpoint | Read-only |
 | --- | --- | --- | --- |
-| `get_next_invite_code` | Pick **one** live invite code (or invite link) for a service (or across all services). **Each call records one use: `r` (uses left) −1, `u` (used) +1.** | `GET /api/next?service=` | No |
+| `get_next_invite_code` | Pick **one** live invite code (or invite link) for a service (or across all services). **Each call fetches 1 code and automatically records 1 use (`u` +1, `r` −1) on the server; `list_invite_codes` does not decrement.** | `GET /api/next?service=` | No |
 | `list_invite_codes` | List up to 4 live codes per call, filtered by `service`, sorted by `latest` / `left` / `random`. | `GET /api/invites?limit=&offset=&service=&sort=` | Yes |
 | `check_invite_code` | Look up one code for a service: is it live (`hit`), posted less than 24h ago (`fresh`), uses left (`r`). | `GET /api/invites/check?service=&code=` | Yes |
 | `get_board_stats` | Live traffic statistics for the board: today / 7-day / total visits split into AI agents, scripts and humans, plus visits per AI provider. | `GET /api/ai-stats` | Yes |
@@ -51,7 +51,7 @@ printf '%s\n' \
   | node bin/dominion-invite-mcp.js
 ```
 
-> `get_next_invite_code` records a real use on the board, so call it when you actually intend to use the code.
+> Each `get_next_invite_code` call fetches 1 code and automatically records 1 use (`u` +1, `r` −1) on the server; `list_invite_codes` does not decrement — so call it when you actually intend to use the code.
 
 ## Use with your MCP client
 
@@ -139,7 +139,7 @@ Pick ONE live invite code (or invite link). With `service` → the newest usable
 | --- | --- | --- | --- |
 | `service` | string | No | Service slug or name: `pickle`, `meta-muse` (aliases `muse`), `naver-bird`, `keyring`, `cue`, `instinct`, `hark`, `vooy`, `momo-ai`, `claude`, `click`, `hyv`, `manus`, `pally`, … |
 
-**Each call records one use** of the returned code: `u` (used count) +1, `r` (uses left) −1. The board serves the newest usable code (not the pinned verified code) and clears its list cache immediately.
+**Each call to `get_next_invite_code` fetches 1 code and automatically records 1 use (`u+1, r-1`) on the server; `list_invite_codes` does not decrement.** The board serves the newest usable code (not the pinned verified code) and clears its list cache immediately.
 
 ```json
 {
@@ -243,7 +243,7 @@ No parameters. Returns the board's live `/api/ai-stats` JSON: `todayAi`, `todayP
 
 ## Rate limits and board etiquette
 
-- `get_next_invite_code` → `GET https://dominionai.kr/api/next`: **30 requests / 10 minutes per IP** and **500 requests / day in total**. Each successful call consumes one use of a code, so prefer `list_invite_codes` / `check_invite_code` for browsing and only call `get_next_invite_code` when you intend to use the code.
+- `get_next_invite_code` → `GET https://dominionai.kr/api/next`: **30 requests / 10 minutes per IP** and **500 requests / day in total**. Each call fetches 1 code and automatically records 1 use (`u+1, r-1`) on the server; `list_invite_codes` does not decrement, so prefer `list_invite_codes` / `check_invite_code` for browsing and only call `get_next_invite_code` when you intend to use the code.
 - `list_invite_codes` → `GET https://dominionai.kr/api/invites`: max 4 items per call, only the first 20 rows per ordering, 60-second edge cache.
 - No API key, no cookies, no login — only public board data.
 

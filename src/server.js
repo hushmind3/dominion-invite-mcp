@@ -7,7 +7,7 @@ const FALLBACK_PROTOCOL_VERSION = '2025-06-18';
 
 const INSTRUCTIONS =
   'Public invite-code board for invite-only AI agents at https://dominionai.kr. ' +
-  'Use get_next_invite_code to pick one live code (each call records one use on the board), ' +
+  'Use get_next_invite_code to pick one live code — each call fetches 1 code and automatically records 1 use (u+1, r-1) on the server; list calls do not decrement. ' +
   'list_invite_codes to browse up to 4 codes per page (read-only), ' +
   'check_invite_code to look up one code (read-only), and get_board_stats for live AI-visit statistics. ' +
   'No API key or login is required.';

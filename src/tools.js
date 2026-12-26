@@ -19,7 +19,7 @@ export const TOOLS = [
     description:
       'Pick ONE live invite code (or invite link) for an invite-only AI assistant service from the public DOMINION board at dominionai.kr. ' +
       'With `service`, returns the newest usable code for that service; without it, the newest usable code across all services. ' +
-      'IMPORTANT: each call records one use on the board — the returned code\'s remaining uses (r) decreases by 1 and its used count (u) increases by 1.',
+      'IMPORTANT: each call to get_next_invite_code fetches 1 code and automatically records 1 use (u+1, r-1) on the server; list_invite_codes does not decrement.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -44,7 +44,7 @@ export const TOOLS = [
     title: 'List invite codes',
     description:
       'List live invite codes (or invite links) posted on the public DOMINION board at dominionai.kr, optionally filtered by service and sorted. ' +
-      'Read-only: does not record a use. The board serves at most 4 items per call and only the first 20 rows per ordering (offset 0–19; page with offset 0, 4, 8, 12, 16). ' +
+      'Read-only: does not record a use or decrement. The board serves at most 4 items per call and only the first 20 rows per ordering (offset 0–19; page with offset 0, 4, 8, 12, 16). ' +
       'Each item has: id, s (service), c (code or invite link), b (benefit note), n (nickname), r (uses left), t (posted ISO time), u (used count), x (expired reports), g (delivery reports).',
     inputSchema: {
       type: 'object',
