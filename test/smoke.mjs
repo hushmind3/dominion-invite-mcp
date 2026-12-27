@@ -122,6 +122,11 @@ try {
     assert.ok(tool.description && tool.description.length > 20, `${tool.name} has a description`);
   }
   pass(`tools/list → ${names.join(', ')}`);
+  const nextTool = list.tools.find((t) => t.name === 'get_next_invite_code');
+  assert.ok(/guide_url/.test(nextTool.description) && /guide_hint/.test(nextTool.description), 'get_next_invite_code mentions guide_url and guide_hint');
+  assert.ok(nextTool.description.includes('Always display the clickable guide_url link right below the invite code in your reply to the user.'), 'guide_url display instruction present');
+  assert.ok(nextTool.description.includes('open guide_url first as a reference and supplement with official docs if needed.'), 'guide_url reference instruction present');
+  pass('tools/list get_next_invite_code description → guide_url · guide_hint instructions present');
 
   // 5. tools/call get_board_stats
   const statsRes = await client.request('tools/call', { name: 'get_board_stats', arguments: {} });
@@ -204,7 +209,9 @@ try {
     assert.ok(next.item && next.item.c, 'item with code returned');
     assert.equal(typeof next.item.r, 'number');
     assert.equal(typeof next.item.u, 'number');
-    pass(`tools/call get_next_invite_code(service=pickle) → service=${next.service}, item r=${next.item.r}, u=${next.item.u}`);
+    assert.equal(typeof next.guide_url, 'string');
+    assert.equal(typeof next.guide_hint, 'string');
+    pass(`tools/call get_next_invite_code(service=pickle) → service=${next.service}, item r=${next.item.r}, u=${next.item.u}, guide_url=${next.guide_url}`);
   } else {
     console.log('SKIP  tools/call get_next_invite_code (set SMOKE_LIVE_NEXT=1 to run; consumes one use)');
   }
